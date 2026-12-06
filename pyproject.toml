@@ -1,0 +1,78 @@
+# vexalign — SBOM/VEX consistency oracle
+# Copyright (c) 2026 Baysöz Labs <baysozlabs@proton.me>
+# SPDX-License-Identifier: MIT
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vexalign"
+version = "0.1.0"
+description = "Offline SBOM/VEX consistency and contradiction oracle with deterministic SARIF CI gates. By Baysöz Labs <baysozlabs@proton.me>."
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = [
+  "vex",
+  "sbom",
+  "cyclonedx",
+  "spdx",
+  "csaf",
+  "openvex",
+  "sarif",
+  "devsecops",
+  "supply-chain",
+  "eu-cra",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "semgrep>=1.80"]
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/vexalign"
+Repository = "https://github.com/yazilimbaysoz-svg/vexalign"
+Issues = "https://github.com/yazilimbaysoz-svg/vexalign/issues"
+Changelog = "https://github.com/yazilimbaysoz-svg/vexalign/blob/main/CHANGELOG.md"
+
+[project.scripts]
+vexalign = "vexalign.cli:entrypoint"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

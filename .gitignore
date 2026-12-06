@@ -1,0 +1,36 @@
+# vexalign — Baysöz Labs <baysozlabs@proton.me>
+# SPDX-License-Identifier: MIT
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.semgrep/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Reports and local artefacts
+*.sarif
+vexalign-report.json
+vexalign-report.txt
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Generated lockfile (dev tooling only)
+uv.lock

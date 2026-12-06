@@ -1,0 +1,74 @@
+{
+  "document": {
+    "category": "csaf_vex",
+    "csaf_version": "2.0",
+    "publisher": {
+      "category": "vendor",
+      "name": "Baysöz Labs",
+      "namespace": "https://github.com/yazilimbaysoz-svg"
+    },
+    "title": "Conflicting vendor advisories for lodash 4.17.20",
+    "tracking": {
+      "id": "BAYSOZ-2026-0002",
+      "status": "final",
+      "version": "1",
+      "initial_release_date": "2026-11-25T00:00:00Z",
+      "current_release_date": "2026-11-25T00:00:00Z",
+      "revision_history": [
+        {
+          "date": "2026-11-25T00:00:00Z",
+          "number": "1",
+          "summary": "Initial release"
+        }
+      ]
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "category": "vendor",
+        "name": "Baysöz Labs",
+        "branches": [
+          {
+            "category": "product_name",
+            "name": "lodash",
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "4.17.20",
+                "product": {
+                  "product_id": "LODASH-4.17.20",
+                  "name": "lodash 4.17.20",
+                  "product_identification_helper": {
+                    "purl": "pkg:npm/lodash@4.17.20"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2024-1111",
+      "product_status": {
+        "known_affected": ["LODASH-4.17.20"]
+      },
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade to lodash 4.17.21",
+          "product_ids": ["LODASH-4.17.20"]
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2024-5555",
+      "product_status": {
+        "known_affected": ["LODASH-4.17.20"]
+      }
+    }
+  ]
+}

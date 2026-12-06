@@ -1,0 +1,62 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:6f2f0e9a-2f8e-4c1c-9f6a-71c2f0d4a111",
+  "metadata": {
+    "timestamp": "2026-12-01T00:00:00Z",
+    "component": {
+      "bom-ref": "root",
+      "type": "application",
+      "name": "checkout-service",
+      "version": "3.2.0",
+      "purl": "pkg:generic/checkout-service@3.2.0"
+    },
+    "authors": [
+      {
+        "name": "Baysöz Labs",
+        "email": "baysozlabs@proton.me"
+      }
+    ]
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:npm/lodash@4.17.21",
+      "type": "library",
+      "name": "lodash",
+      "version": "4.17.21",
+      "purl": "pkg:npm/lodash@4.17.21"
+    },
+    {
+      "bom-ref": "lodash-vendored-copy",
+      "type": "library",
+      "name": "lodash",
+      "version": "4.17.21",
+      "purl": "pkg:npm/lodash@4.17.21"
+    },
+    {
+      "bom-ref": "pkg:pypi/requests@2.31.0",
+      "type": "library",
+      "name": "requests",
+      "version": "2.31.0",
+      "purl": "pkg:pypi/requests@2.31.0"
+    },
+    {
+      "bom-ref": "openssl-3.0.0",
+      "type": "library",
+      "name": "openssl",
+      "version": "3.0.0",
+      "cpe": "cpe:2.3:a:openssl:openssl:3.0.0:*:*:*:*:*:*:*"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "root",
+      "dependsOn": [
+        "pkg:npm/lodash@4.17.21",
+        "pkg:pypi/requests@2.31.0",
+        "openssl-3.0.0",
+        "missing-internal-lib"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://baysozlabs.example/vex/2026-0001",
+  "author": "Baysöz Labs <baysozlabs@proton.me>",
+  "role": "Document Creator",
+  "timestamp": "2026-11-20T00:00:00Z",
+  "version": 1,
+  "tooling": "vexalign examples",
+  "statements": [
+    {
+      "vulnerability": { "name": "CVE-2024-1111" },
+      "products": ["pkg:npm/lodash@4.17.20"],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present"
+    },
+    {
+      "vulnerability": { "name": "CVE-2024-2222" },
+      "products": ["pkg:pypi/requests@2.31.0"],
+      "status": "not_affected"
+    },
+    {
+      "vulnerability": { "name": "CVE-2024-3333" },
+      "products": ["pkg:npm/ghost@1.0.0"],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present"
+    },
+    {
+      "vulnerability": { "name": "CVE-2024-4444" },
+      "products": [
+        "cpe:2.3:a:openssl:openssl:3.0.0:*:*:*:*:*:*:*"
+      ],
+      "status": "affected",
+      "action_statement": "Upgrade OpenSSL to 3.0.7 or later",
+      "timestamp": "2025-01-01T00:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# vexalign CI — maintained by Baysöz Labs <baysozlabs@proton.me>
+# SPDX-License-Identifier: MIT
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: quality-gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          enable-cache: true
+
+      - name: Create virtual environment
+        run: uv venv --python 3.13
+
+      - name: Install package
+        run: uv pip install -e .
+
+      - name: Install test and analysis tooling
+        run: uv pip install pytest ruff semgrep
+
+      - name: Unit and integration tests
+        run: uv run pytest -q
+
+      - name: Ruff static analysis
+        run: uv run ruff check --select E,F,W,S,B .
+
+      - name: Semgrep security scan
+        run: uv run semgrep --config p/default --error .
+
+      - name: Self-audit example inventory
+        run: |
+          uv run vexalign scan \
+            --sbom examples/app.cdx.json \
+            --vex examples/advisories.openvex.json \
+            --vex examples/rebuttal.csaf.json \
+            --as-of 2026-12-06T00:00:00Z \
+            --format sarif \
+            --output vexalign-self-audit.sarif \
+            --fail-on critical
+
+      - name: Upload SARIF artefact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: vexalign-self-audit
+          path: vexalign-self-audit.sarif
+          if-no-files-found: error
